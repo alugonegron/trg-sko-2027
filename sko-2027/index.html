@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SKO 2027 · TRG Screen Sales Kickoff</title>
+  <meta name="description" content="TRG Screen Sales Kickoff 2027 — Orlando, Florida, January 20–22, 2027. Agenda, venue, travel, and attendees.">
+  <meta name="robots" content="noindex, nofollow"> <!-- internal page: keeps it out of search engines -->
+  <meta name="theme-color" content="#004c77">
+  <link rel="stylesheet" href="styles.css">
+  <!-- Lets the animations know JavaScript is available (content stays visible without it) -->
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+
+<!--
+  ╔══════════════════════════════════════════════════════════════════════╗
+  ║  EDIT HERE — ALL EVENT DETAILS LIVE IN THIS ONE BLOCK                ║
+  ║                                                                      ║
+  ║  Change the text between the quotes. Keep the quotes, commas, and    ║
+  ║  brackets exactly as they are. Save the file and refresh the page.   ║
+  ║  Nothing else in this file needs to be touched.                      ║
+  ╚══════════════════════════════════════════════════════════════════════╝
+-->
+<script>
+const SKO = {
+
+  // ---------- HERO ----------
+  title:    "SKO 2027",
+  subtitle: "Orlando, Florida · January 20–22, 2027",
+
+  // Countdown target. Format: YYYY-MM-DDTHH:MM:SS-05:00
+  // (-05:00 = Eastern Standard Time, correct for January in Orlando)
+  countdownTarget: "2027-01-20T00:00:00-05:00",
+
+  // ---------- VENUE ----------
+  venueName:    "Rosen Shingle Creek",
+  venueAddress: "9939 Universal Blvd, Orlando, FL 32819",
+  // The "Get directions" button is built automatically from the address above.
+
+  // ---------- AGENDA ----------
+  // Add, remove, or reorder days/items freely. Each item = a label and a time.
+  agenda: [
+    {
+      day: "Wednesday", date: "January 20",
+      items: [
+        { label: "Kick-off dinner", time: "6:00–8:00pm" }
+      ]
+    },
+    {
+      day: "Thursday", date: "January 21",
+      items: [
+        { label: "SKO content",    time: "8:00am–5:00pm" },
+        { label: "Off-site event", time: "6:00–8:00pm" }
+      ]
+    },
+    {
+      day: "Friday", date: "January 22",
+      items: [
+        { label: "SKO content", time: "8:00am–12:00pm" },
+        { label: "Send off",    time: "12:00pm" }
+      ]
+    }
+  ],
+
+  // ---------- TRAVEL ----------
+  // status: "ready"     -> a normal card
+  //         "highlight" -> an orange-accented callout card
+  //         "soon"      -> shows a "Details coming soon" badge
+  // To add another card, copy one of the lines below and add a comma after the previous line.
+  travel: [
+    { title: "Book your flight",
+      text:  "Fly into Orlando International Airport (MCO)",
+      status: "ready" },
+    { title: "Your hotel is taken care of",
+      text:  "Flights are the only thing you need to book. Once you've booked your flight, your hotel will be booked for you.",
+      status: "highlight" }
+    // { title: "Ground transportation", text: "", status: "soon" }
+  ],
+
+  // ---------- ATTENDEES ----------
+  // One entry per team with its headcount. (No names are shown on the page.)
+  // The total and team count on the page update automatically.
+  attendeesIntro: "We can't wait to see everyone in Orlando. Here's who's joining us.",
+  attendees: [
+    { team: "Leadership",       count: 2  },
+    { team: "HR",               count: 2  },
+    { team: "Customer Success", count: 4  },
+    { team: "Finance",          count: 1  },
+    { team: "Marketing",        count: 5  },
+    { team: "Product",          count: 2  },
+    { team: "Sales",            count: 11 },
+    { team: "Services",         count: 1  },
+    { team: "Technology",       count: 1  }
+  ],
+
+  // ---------- FOOTER ----------
+  lastUpdated: "December 4, 2026"   // update this each time you edit the page
+};
+</script>
+
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+
+<!-- ================= HEADER / LOGO ================= -->
+<header class="site-header" id="site-header">
+  <div class="container">
+    <img class="logo" src="images/trg-screen-logo.png" alt="TRG Screen" width="193" height="75">
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-bg" id="hero-bg" role="img" aria-label="Rosen Shingle Creek resort entrance sign surrounded by palm trees and red flowers under a blue sky"></div>
+    <!-- Decorative floating shapes -->
+    <span class="blob blob-1" aria-hidden="true"></span>
+    <span class="blob blob-2" aria-hidden="true"></span>
+    <span class="blob blob-3" aria-hidden="true"></span>
+
+    <div class="container hero-inner">
+      <p class="eyebrow hero-in" style="--d:100ms">TRG Screen Sales Kickoff</p>
+      <h1 id="hero-title" class="hero-in" style="--d:250ms" data-bind="title">SKO 2027</h1>
+      <p class="hero-sub hero-in" style="--d:400ms" data-bind="subtitle">Orlando, Florida · January 20–22, 2027</p>
+
+      <!-- Live countdown (filled in by the script at the bottom of this file) -->
+      <div class="countdown hero-in" style="--d:550ms" id="countdown" role="timer" aria-live="off" aria-label="Time until SKO 2027 begins">
+        <div class="cd-box"><span class="cd-num" id="cd-days">--</span><span class="cd-label">Days</span></div>
+        <div class="cd-box"><span class="cd-num" id="cd-hours">--</span><span class="cd-label">Hours</span></div>
+        <div class="cd-box"><span class="cd-num" id="cd-mins">--</span><span class="cd-label">Minutes</span></div>
+        <div class="cd-box"><span class="cd-num" id="cd-secs">--</span><span class="cd-label">Seconds</span></div>
+      </div>
+      <p class="cd-done" id="cd-done" hidden>SKO 2027 is here — see you in Orlando!</p>
+    </div>
+
+    <a class="scroll-cue" href="#intro" aria-label="Scroll to content"><span></span></a>
+  </section>
+
+  <!-- ================= WELCOME ================= -->
+  <section class="section intro" id="intro">
+    <div class="container narrow">
+      <h2 class="reveal">Welcome to SKO 2027</h2>
+      <p class="reveal">Join the whole team for three days of connecting, learning, and getting energized for the year ahead.
+         Everything you need — where to be, when, and how to get there — is right here.</p>
+    </div>
+  </section>
+
+  <!-- ================= VENUE ================= -->
+  <section class="section alt" id="venue" aria-labelledby="venue-h">
+    <div class="container narrow">
+      <h2 id="venue-h" class="reveal">Venue</h2>
+      <div class="card venue-card reveal">
+        <h3 data-bind="venueName">Rosen Shingle Creek</h3>
+        <address data-bind="venueAddress">9939 Universal Blvd, Orlando, FL 32819</address>
+        <a class="btn btn-secondary" id="directions-btn" href="#" target="_blank" rel="noopener">
+          Get directions<span class="visually-hidden"> (opens Google Maps in a new tab)</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= AGENDA ================= -->
+  <section class="section" id="agenda" aria-labelledby="agenda-h">
+    <div class="container">
+      <h2 id="agenda-h" class="reveal">Agenda</h2>
+      <div class="agenda-grid stagger" id="agenda-list"><!-- filled from SKO.agenda --></div>
+      <noscript><p>Please enable JavaScript to see the agenda, or contact the event team.</p></noscript>
+    </div>
+  </section>
+
+  <!-- ================= TRAVEL ================= -->
+  <section class="section alt" id="travel" aria-labelledby="travel-h">
+    <div class="container">
+      <h2 id="travel-h" class="reveal">Travel</h2>
+      <div class="travel-grid stagger" id="travel-list"><!-- filled from SKO.travel --></div>
+    </div>
+  </section>
+
+  <!-- ================= ATTENDEES ================= -->
+  <section class="section" id="attendees" aria-labelledby="attendees-h">
+    <div class="container">
+      <h2 id="attendees-h" class="reveal">Who's coming</h2>
+      <p class="reveal attendees-intro" id="attendees-intro"></p>
+
+      <div class="stats stagger" id="stats">
+        <div class="stat"><span class="stat-num" id="stat-people" data-count="0">0</span><span class="stat-label">Attendees</span></div>
+        <div class="stat"><span class="stat-num" id="stat-teams" data-count="0">0</span><span class="stat-label">Teams</span></div>
+        <div class="stat"><span class="stat-num" id="stat-days" data-count="0">0</span><span class="stat-label">Days</span></div>
+      </div>
+
+      <div class="team-grid stagger" id="team-list"><!-- filled from SKO.attendees --></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer">
+  <div class="container">
+    <p class="updated">Last updated: <span id="updated"></span></p>
+  </div>
+</footer>
+
+<script>
+/* ---------------------------------------------------------------------
+   Page logic — you should not need to edit anything below this line.
+   It reads the SKO settings at the top of this file and fills the page.
+   --------------------------------------------------------------------- */
+(function () {
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text) n.textContent = text;
+    return n;
+  }
+
+  // Simple text bindings (title, subtitle, venue name/address)
+  document.querySelectorAll("[data-bind]").forEach(function (n) {
+    var v = SKO[n.getAttribute("data-bind")];
+    if (v) n.textContent = v;
+  });
+  document.title = SKO.title + " · TRG Screen Sales Kickoff";
+
+  // Directions button -> Google Maps
+  var q = encodeURIComponent(SKO.venueName + ", " + SKO.venueAddress);
+  document.getElementById("directions-btn").href =
+    "https://www.google.com/maps/dir/?api=1&destination=" + q;
+
+  // Agenda cards
+  var agenda = document.getElementById("agenda-list");
+  SKO.agenda.forEach(function (d) {
+    var card = el("article", "card day-card reveal");
+    var head = el("header", "day-head");
+    head.appendChild(el("span", "day-name", d.day));
+    head.appendChild(el("span", "day-date", d.date));
+    card.appendChild(head);
+    var ul = el("ul", "events");
+    d.items.forEach(function (it) {
+      var li = el("li", "event");
+      li.appendChild(el("span", "event-time", it.time));
+      li.appendChild(el("span", "event-label", it.label));
+      ul.appendChild(li);
+    });
+    card.appendChild(ul);
+    agenda.appendChild(card);
+  });
+
+  // Travel cards
+  var travel = document.getElementById("travel-list");
+  SKO.travel.forEach(function (t) {
+    var cls = "card travel-card reveal";
+    if (t.status === "soon") cls += " is-soon";
+    if (t.status === "highlight") cls += " is-highlight";
+    var card = el("article", cls);
+    card.appendChild(el("h3", "", t.title));
+    if (t.status === "soon") card.appendChild(el("span", "badge", "Details coming soon"));
+    if (t.text) card.appendChild(el("p", "", t.text));
+    travel.appendChild(card);
+  });
+
+  // Attendees (headcounts only)
+  var people = 0, maxCount = 0;
+  SKO.attendees.forEach(function (g) { people += g.count; maxCount = Math.max(maxCount, g.count); });
+  document.getElementById("attendees-intro").textContent = SKO.attendeesIntro;
+  document.getElementById("stat-people").setAttribute("data-count", people);
+  document.getElementById("stat-teams").setAttribute("data-count", SKO.attendees.length);
+  document.getElementById("stat-days").setAttribute("data-count", SKO.agenda.length);
+  document.querySelectorAll("#stats .stat").forEach(function (s) { s.classList.add("reveal"); });
+
+  var teams = document.getElementById("team-list");
+  SKO.attendees.forEach(function (g) {
+    var tile = el("article", "card team-tile reveal");
+    var num = el("span", "tile-num", String(g.count));
+    num.setAttribute("data-count", g.count);
+    tile.appendChild(num);
+    tile.appendChild(el("span", "tile-team", g.team));
+    var bar = el("span", "tile-bar");
+    var fill = el("span", "tile-fill");
+    fill.style.setProperty("--w", Math.round(g.count / maxCount * 100) + "%");
+    bar.appendChild(fill);
+    tile.appendChild(bar);
+    teams.appendChild(tile);
+  });
+
+  // Footer
+  document.getElementById("updated").textContent = SKO.lastUpdated;
+
+  // ---------- Motion ----------
+  // Stagger: children of .stagger containers appear one after another
+  document.querySelectorAll(".stagger").forEach(function (box) {
+    Array.prototype.forEach.call(box.children, function (c, i) {
+      c.style.setProperty("--d", (i * 90) + "ms");
+    });
+  });
+
+  // Count-up numbers
+  function countUp(node) {
+    var end = parseInt(node.getAttribute("data-count"), 10) || 0;
+    if (reduceMotion || end === 0) { node.textContent = end; return; }
+    var start = null, dur = 1100;
+    function step(ts) {
+      if (start === null) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      node.textContent = Math.round(end * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  // Reveal on scroll
+  var items = document.querySelectorAll(".reveal");
+  function show(node) {
+    node.classList.add("in");
+    node.querySelectorAll("[data-count]").forEach(countUp);
+  }
+  if ("IntersectionObserver" in window && !reduceMotion) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { show(e.target); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    items.forEach(function (n) { io.observe(n); });
+  } else {
+    items.forEach(show);
+  }
+
+  // Scroll progress bar, header shadow, and gentle hero parallax
+  var bar = document.getElementById("progress-bar");
+  var header = document.getElementById("site-header");
+  var heroBg = document.getElementById("hero-bg");
+  var ticking = false;
+  function onScroll() {
+    var y = window.pageYOffset || document.documentElement.scrollTop;
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.transform = "scaleX(" + (max > 0 ? y / max : 0) + ")";
+    header.classList.toggle("scrolled", y > 8);
+    if (!reduceMotion && y < 900) heroBg.style.translate = "0 " + (y * 0.25) + "px";
+    ticking = false;
+  }
+  window.addEventListener("scroll", function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
+  }, { passive: true });
+  onScroll();
+
+  // ---------- Countdown ----------
+  var target = new Date(SKO.countdownTarget).getTime();
+  var nodes = {
+    d: document.getElementById("cd-days"),
+    h: document.getElementById("cd-hours"),
+    m: document.getElementById("cd-mins"),
+    s: document.getElementById("cd-secs")
+  };
+  function pad(n) { return n < 10 ? "0" + n : String(n); }
+  function setNum(node, value) {
+    if (node.textContent === value) return;
+    node.textContent = value;
+    if (!reduceMotion && node.animate) {
+      node.animate(
+        [{ transform: "translateY(-8px)", opacity: 0.2 }, { transform: "none", opacity: 1 }],
+        { duration: 320, easing: "ease-out" }
+      );
+    }
+  }
+  function tick() {
+    var diff = target - Date.now();
+    if (isNaN(target)) return;
+    if (diff <= 0) {
+      document.getElementById("countdown").hidden = true;
+      document.getElementById("cd-done").hidden = false;
+      return;
+    }
+    var s = Math.floor(diff / 1000);
+    setNum(nodes.d, String(Math.floor(s / 86400)));
+    setNum(nodes.h, pad(Math.floor(s % 86400 / 3600)));
+    setNum(nodes.m, pad(Math.floor(s % 3600 / 60)));
+    setNum(nodes.s, pad(s % 60));
+    setTimeout(tick, 1000);
+  }
+  tick();
+})();
+</script>
+</body>
+</html>
