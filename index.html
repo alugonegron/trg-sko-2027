@@ -78,6 +78,20 @@ const SKO = {
     // { title: "Ground transportation", text: "", status: "soon" }
   ],
 
+  // ---------- FORMS ----------
+  // Each entry becomes a card with a button. Add, remove, or reorder freely.
+  formsTitle: "Action items",
+  forms: [
+    { title: "Travel details",
+      text:  "Please fill out the travel form so we have your details.",
+      button: "Complete the travel form",
+      link:   "https://form.asana.com/?k=8ned3YAUUuV5bxn8x67y0A&d=1198704509885818" },
+    { title: "Theme ideas",
+      text:  "Have an idea for the SKO 2027 theme? Share it with us.",
+      button: "Submit theme ideas",
+      link:   "https://form.asana.com/?k=8w4F9flXvQ_z_ngJ9LaeKg&d=1198704509885818" }
+  ],
+
   // ---------- ATTENDEES ----------
   // One entry per team with its headcount. (No names are shown on the page.)
   // The total and team count on the page update automatically.
@@ -95,7 +109,7 @@ const SKO = {
   ],
 
   // ---------- FOOTER ----------
-  lastUpdated: "December 4, 2026"   // update this each time you edit the page
+  lastUpdated: "December 14, 2026"   // update this each time you edit the page
 };
 </script>
 
@@ -177,8 +191,16 @@ const SKO = {
     </div>
   </section>
 
+  <!-- ================= FORMS ================= -->
+  <section class="section" id="forms" aria-labelledby="forms-h">
+    <div class="container">
+      <h2 id="forms-h" class="reveal" data-bind="formsTitle">Action items</h2>
+      <div class="forms-grid stagger" id="forms-list"><!-- filled from SKO.forms --></div>
+    </div>
+  </section>
+
   <!-- ================= ATTENDEES ================= -->
-  <section class="section" id="attendees" aria-labelledby="attendees-h">
+  <section class="section alt" id="attendees" aria-labelledby="attendees-h">
     <div class="container">
       <h2 id="attendees-h" class="reveal">Who's coming</h2>
       <p class="reveal attendees-intro" id="attendees-intro"></p>
@@ -259,6 +281,21 @@ const SKO = {
     if (t.status === "soon") card.appendChild(el("span", "badge", "Details coming soon"));
     if (t.text) card.appendChild(el("p", "", t.text));
     travel.appendChild(card);
+  });
+
+  // Forms
+  var formsList = document.getElementById("forms-list");
+  SKO.forms.forEach(function (f) {
+    var card = el("article", "card form-card reveal");
+    card.appendChild(el("h3", "", f.title));
+    card.appendChild(el("p", "", f.text));
+    var a = el("a", "btn btn-primary", f.button);
+    a.href = f.link;
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.appendChild(el("span", "visually-hidden", " (opens in a new tab)"));
+    card.appendChild(a);
+    formsList.appendChild(card);
   });
 
   // Attendees (headcounts only)
