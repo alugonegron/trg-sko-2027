@@ -203,33 +203,57 @@ a { color: var(--navy); }
 @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(243, 146, 0, .55); } 70%, 100% { box-shadow: 0 0 0 9px rgba(243, 146, 0, 0); } }
 .event-label { color: var(--ink); padding-left: 20px; }
 
-/* ---------- Travel ---------- */
-.travel-grid { display: grid; gap: 20px; grid-template-columns: 1fr; }
-.travel-card p { margin: 0; color: var(--muted); }
-.travel-card:not(.is-soon):not(.is-highlight) { border-top: 5px solid var(--blue); }
-.travel-card.is-highlight {
-  border: 0; color: #fff;
-  background: linear-gradient(135deg, var(--navy) 0%, #0a6a9e 100%);
-  position: relative; overflow: hidden;
+/* ---------- Agenda disclaimer ---------- */
+.disclaimer {
+  margin: 22px 0 0; padding: 10px 14px; font-size: .92rem; color: var(--muted);
+  border-left: 4px solid var(--orange); background: var(--blue-tint); border-radius: 0 8px 8px 0;
 }
-.travel-card.is-highlight::before { /* orange accent corner */
+
+/* ---------- Travel (numbered steps) ---------- */
+.travel-layout { display: grid; gap: 24px; grid-template-columns: 1fr; align-items: start; }
+.steps { list-style: none; margin: 0; padding: 0; counter-reset: step; }
+.step { position: relative; counter-increment: step; padding: 0 0 20px 60px; }
+.step::before { /* numbered circle */
+  content: counter(step); position: absolute; left: 0; top: 0; z-index: 1;
+  width: 42px; height: 42px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--navy); color: #fff; font-weight: 800; font-size: 1.2rem;
+  box-shadow: 0 0 0 5px var(--blue-tint);
+}
+.step::after { /* connector line to the next step */
+  content: ""; position: absolute; left: 20px; top: 46px; bottom: 2px; width: 2px;
+  background: repeating-linear-gradient(to bottom, var(--blue) 0 6px, transparent 6px 12px);
+}
+.step:last-child { padding-bottom: 0; }
+.step:last-child::after { display: none; }
+.step-card {
+  background: var(--white); border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: 18px 20px 20px;
+  transition: transform .3s var(--ease), box-shadow .3s var(--ease);
+}
+.step:hover .step-card { transform: translateY(-4px); box-shadow: var(--shadow-lift); }
+.step-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-bottom: 6px; }
+.step-head h3 { margin: 0; }
+.step-card p { margin: 0 0 14px; color: var(--muted); }
+.step-card p:last-child { margin-bottom: 0; }
+.prize-badge {
+  display: inline-block; padding: 3px 12px; border-radius: 999px;
+  background: var(--orange); color: var(--navy-dark); font-size: .82rem; font-weight: 800;
+  text-transform: uppercase; letter-spacing: .04em;
+}
+.step:nth-child(3) .step-card { border-color: var(--orange); border-width: 2px; }
+
+.travel-note {
+  border: 0; color: #fff; position: relative; overflow: hidden;
+  background: linear-gradient(135deg, var(--navy) 0%, #0a6a9e 100%);
+}
+.travel-note::before { /* orange accent corner */
   content: ""; position: absolute; right: -40px; top: -40px; width: 120px; height: 120px;
   border-radius: 50%; background: var(--orange); opacity: .9;
 }
-.travel-card.is-highlight h3, .travel-card.is-highlight p { color: #fff; position: relative; }
-.travel-card.is-highlight h3 { padding-right: 60px; }
-.travel-card.is-highlight p { font-size: 1.05rem; }
-.travel-card.is-soon { border-style: dashed; box-shadow: none; background: rgba(255, 255, 255, .7); }
-.badge {
-  display: inline-block; margin-bottom: 4px; padding: 4px 12px; border-radius: 999px;
-  background: var(--blue-tint); color: var(--navy); border: 1px solid var(--blue);
-  font-size: .85rem; font-weight: 700;
-}
-
-/* ---------- Forms ---------- */
-.forms-grid { display: grid; gap: 20px; grid-template-columns: 1fr; }
-.form-card { display: flex; flex-direction: column; align-items: flex-start; border-top: 5px solid var(--orange); }
-.form-card p { color: var(--muted); flex: 1; }
+.travel-note h3, .travel-note p { color: #fff; position: relative; }
+.travel-note h3 { padding-right: 60px; }
+.travel-note p { margin: 0; font-size: 1.05rem; }
 
 /* ---------- Attendees ---------- */
 .attendees-intro { font-size: 1.1rem; color: var(--muted); max-width: 620px; }
@@ -267,17 +291,20 @@ a { color: var(--navy); }
   .site-header.scrolled .logo { height: 46px; }
   .hero { min-height: 600px; }
   .agenda-grid { grid-template-columns: repeat(3, 1fr); }
-  .travel-grid { grid-template-columns: repeat(2, 1fr); }
-  .forms-grid { grid-template-columns: repeat(2, 1fr); }
   .countdown { gap: 16px; max-width: 520px; }
   .team-grid { grid-template-columns: repeat(3, 1fr); gap: 18px; }
   .stats { max-width: 640px; gap: 18px; }
 }
 
 /* ---------- Respect "reduce motion" settings ---------- */
+@media (min-width: 900px) {
+  .travel-layout { grid-template-columns: 1.7fr 1fr; gap: 36px; }
+  .travel-note { position: sticky; top: 90px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .js .reveal, .js .hero-in { opacity: 1; transform: none; }
-  .card:hover, .btn:hover { transform: none; }
+  .card:hover, .btn:hover, .step:hover .step-card { transform: none; }
 }

@@ -63,34 +63,35 @@ const SKO = {
     }
   ],
 
-  // ---------- TRAVEL ----------
-  // status: "ready"     -> a normal card
-  //         "highlight" -> an orange-accented callout card
-  //         "soon"      -> shows a "Details coming soon" badge
-  // To add another card, copy one of the lines below and add a comma after the previous line.
-  travel: [
-    { title: "Book your flight",
-      text:  "Fly into Orlando International Airport (MCO)",
-      status: "ready" },
-    { title: "Your hotel is taken care of",
-      text:  "Flights are the only thing you need to book. Once you've booked your flight, your hotel will be booked for you.",
-      status: "highlight" }
-    // { title: "Ground transportation", text: "", status: "soon" }
-  ],
+  // Small disclaimer shown under the agenda. Update the date whenever you change the agenda.
+  agendaUpdated: "December 15, 2026",
 
-  // ---------- FORMS ----------
-  // Each entry becomes a card with a button. Add, remove, or reorder freely.
-  formsTitle: "Action items",
-  forms: [
-    { title: "Travel details",
-      text:  "Please fill out the travel form so we have your details.",
+  // ---------- TRAVEL ----------
+  // Numbered steps, shown in order (1, 2, 3...). Add, remove, or reorder freely.
+  // Each step needs a title and text. These are optional:
+  //   button + link  -> adds an orange button that opens the link in a new tab
+  //   badge          -> adds a small orange tag next to the title (e.g. "Chance to win a prize")
+  travelSteps: [
+    { title: "Book your flight",
+      text:  "Fly into Orlando International Airport (MCO)." },
+
+    { title:  "Complete the travel form",
+      text:   "Share your travel details with us using the form below.",
       button: "Complete the travel form",
       link:   "https://form.asana.com/?k=8ned3YAUUuV5bxn8x67y0A&d=1198704509885818" },
-    { title: "Theme ideas",
-      text:  "Have an idea for the SKO 2027 theme? Share it with us.",
-      button: "Submit theme ideas",
+
+    { title:  "Enter the SKO theme challenge",
+      badge:  "Chance to win a prize",
+      text:   "Have a great idea for the SKO 2027 theme? Submit it for a chance to win a prize.",
+      button: "Enter the challenge",
       link:   "https://form.asana.com/?k=8w4F9flXvQ_z_ngJ9LaeKg&d=1198704509885818" }
   ],
+
+  // Highlighted note shown beside the steps
+  travelNote: {
+    title: "Your hotel is taken care of",
+    text:  "Flights are the only thing you need to book. Once you've booked your flight, your hotel will be booked for you."
+  },
 
   // ---------- ATTENDEES ----------
   // One entry per team with its headcount. (No names are shown on the page.)
@@ -109,7 +110,7 @@ const SKO = {
   ],
 
   // ---------- FOOTER ----------
-  lastUpdated: "December 14, 2026"   // update this each time you edit the page
+  lastUpdated: "December 15, 2026"   // update this each time you edit the page
 };
 </script>
 
@@ -179,6 +180,7 @@ const SKO = {
     <div class="container">
       <h2 id="agenda-h" class="reveal">Agenda</h2>
       <div class="agenda-grid stagger" id="agenda-list"><!-- filled from SKO.agenda --></div>
+      <p class="disclaimer reveal" id="agenda-note"></p>
       <noscript><p>Please enable JavaScript to see the agenda, or contact the event team.</p></noscript>
     </div>
   </section>
@@ -187,15 +189,10 @@ const SKO = {
   <section class="section alt" id="travel" aria-labelledby="travel-h">
     <div class="container">
       <h2 id="travel-h" class="reveal">Travel</h2>
-      <div class="travel-grid stagger" id="travel-list"><!-- filled from SKO.travel --></div>
-    </div>
-  </section>
-
-  <!-- ================= FORMS ================= -->
-  <section class="section" id="forms" aria-labelledby="forms-h">
-    <div class="container">
-      <h2 id="forms-h" class="reveal" data-bind="formsTitle">Action items</h2>
-      <div class="forms-grid stagger" id="forms-list"><!-- filled from SKO.forms --></div>
+      <div class="travel-layout">
+        <ol class="steps stagger" id="travel-steps"><!-- filled from SKO.travelSteps --></ol>
+        <aside class="card travel-note reveal" id="travel-note"><!-- filled from SKO.travelNote --></aside>
+      </div>
     </div>
   </section>
 
@@ -270,33 +267,34 @@ const SKO = {
     agenda.appendChild(card);
   });
 
-  // Travel cards
-  var travel = document.getElementById("travel-list");
-  SKO.travel.forEach(function (t) {
-    var cls = "card travel-card reveal";
-    if (t.status === "soon") cls += " is-soon";
-    if (t.status === "highlight") cls += " is-highlight";
-    var card = el("article", cls);
-    card.appendChild(el("h3", "", t.title));
-    if (t.status === "soon") card.appendChild(el("span", "badge", "Details coming soon"));
-    if (t.text) card.appendChild(el("p", "", t.text));
-    travel.appendChild(card);
-  });
+  // Agenda disclaimer
+  document.getElementById("agenda-note").textContent =
+    "Agenda last updated " + SKO.agendaUpdated + ". Details are subject to change, so check back here for the latest.";
 
-  // Forms
-  var formsList = document.getElementById("forms-list");
-  SKO.forms.forEach(function (f) {
-    var card = el("article", "card form-card reveal");
-    card.appendChild(el("h3", "", f.title));
-    card.appendChild(el("p", "", f.text));
-    var a = el("a", "btn btn-primary", f.button);
-    a.href = f.link;
-    a.target = "_blank";
-    a.rel = "noopener";
-    a.appendChild(el("span", "visually-hidden", " (opens in a new tab)"));
-    card.appendChild(a);
-    formsList.appendChild(card);
+  // Travel steps
+  var steps = document.getElementById("travel-steps");
+  SKO.travelSteps.forEach(function (t) {
+    var li = el("li", "step reveal");
+    var body = el("div", "step-card");
+    var head = el("div", "step-head");
+    head.appendChild(el("h3", "", t.title));
+    if (t.badge) head.appendChild(el("span", "prize-badge", t.badge));
+    body.appendChild(head);
+    if (t.text) body.appendChild(el("p", "", t.text));
+    if (t.button && t.link) {
+      var a = el("a", "btn btn-primary", t.button);
+      a.href = t.link;
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.appendChild(el("span", "visually-hidden", " (opens in a new tab)"));
+      body.appendChild(a);
+    }
+    li.appendChild(body);
+    steps.appendChild(li);
   });
+  var note = document.getElementById("travel-note");
+  note.appendChild(el("h3", "", SKO.travelNote.title));
+  note.appendChild(el("p", "", SKO.travelNote.text));
 
   // Attendees (headcounts only)
   var people = 0, maxCount = 0;
