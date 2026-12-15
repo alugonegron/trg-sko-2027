@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SKO 2027 · TRG Screen Sales Kickoff</title>
-  <meta name="description" content="TRG Screen Sales Kickoff 2027 — Orlando, Florida, January 20–22, 2027. Agenda, venue, travel, and attendees.">
+  <meta name="description" content="TRG Screen Sales Kickoff 2027 — Orlando, Florida, January 20–22, 2027. Agenda, venue, and travel details.">
   <meta name="robots" content="noindex, nofollow"> <!-- internal page: keeps it out of search engines -->
   <meta name="theme-color" content="#004c77">
   <link rel="stylesheet" href="styles.css">
@@ -93,22 +93,6 @@ const SKO = {
     text:  "Flights are the only thing you need to book. Once you've booked your flight, your hotel will be booked for you."
   },
 
-  // ---------- ATTENDEES ----------
-  // One entry per team with its headcount. (No names are shown on the page.)
-  // The total and team count on the page update automatically.
-  attendeesIntro: "We can't wait to see everyone in Orlando. Here's who's joining us.",
-  attendees: [
-    { team: "Leadership",       count: 2  },
-    { team: "HR",               count: 2  },
-    { team: "Customer Success", count: 4  },
-    { team: "Finance",          count: 1  },
-    { team: "Marketing",        count: 5  },
-    { team: "Product",          count: 2  },
-    { team: "Sales",            count: 11 },
-    { team: "Services",         count: 1  },
-    { team: "Technology",       count: 1  }
-  ],
-
   // ---------- FOOTER ----------
   lastUpdated: "December 15, 2026"   // update this each time you edit the page
 };
@@ -196,22 +180,6 @@ const SKO = {
     </div>
   </section>
 
-  <!-- ================= ATTENDEES ================= -->
-  <section class="section alt" id="attendees" aria-labelledby="attendees-h">
-    <div class="container">
-      <h2 id="attendees-h" class="reveal">Who's coming</h2>
-      <p class="reveal attendees-intro" id="attendees-intro"></p>
-
-      <div class="stats stagger" id="stats">
-        <div class="stat"><span class="stat-num" id="stat-people" data-count="0">0</span><span class="stat-label">Attendees</span></div>
-        <div class="stat"><span class="stat-num" id="stat-teams" data-count="0">0</span><span class="stat-label">Teams</span></div>
-        <div class="stat"><span class="stat-num" id="stat-days" data-count="0">0</span><span class="stat-label">Days</span></div>
-      </div>
-
-      <div class="team-grid stagger" id="team-list"><!-- filled from SKO.attendees --></div>
-    </div>
-  </section>
-
 </main>
 
 <!-- ================= FOOTER ================= -->
@@ -296,30 +264,6 @@ const SKO = {
   note.appendChild(el("h3", "", SKO.travelNote.title));
   note.appendChild(el("p", "", SKO.travelNote.text));
 
-  // Attendees (headcounts only)
-  var people = 0, maxCount = 0;
-  SKO.attendees.forEach(function (g) { people += g.count; maxCount = Math.max(maxCount, g.count); });
-  document.getElementById("attendees-intro").textContent = SKO.attendeesIntro;
-  document.getElementById("stat-people").setAttribute("data-count", people);
-  document.getElementById("stat-teams").setAttribute("data-count", SKO.attendees.length);
-  document.getElementById("stat-days").setAttribute("data-count", SKO.agenda.length);
-  document.querySelectorAll("#stats .stat").forEach(function (s) { s.classList.add("reveal"); });
-
-  var teams = document.getElementById("team-list");
-  SKO.attendees.forEach(function (g) {
-    var tile = el("article", "card team-tile reveal");
-    var num = el("span", "tile-num", String(g.count));
-    num.setAttribute("data-count", g.count);
-    tile.appendChild(num);
-    tile.appendChild(el("span", "tile-team", g.team));
-    var bar = el("span", "tile-bar");
-    var fill = el("span", "tile-fill");
-    fill.style.setProperty("--w", Math.round(g.count / maxCount * 100) + "%");
-    bar.appendChild(fill);
-    tile.appendChild(bar);
-    teams.appendChild(tile);
-  });
-
   // Footer
   document.getElementById("updated").textContent = SKO.lastUpdated;
 
@@ -331,25 +275,10 @@ const SKO = {
     });
   });
 
-  // Count-up numbers
-  function countUp(node) {
-    var end = parseInt(node.getAttribute("data-count"), 10) || 0;
-    if (reduceMotion || end === 0) { node.textContent = end; return; }
-    var start = null, dur = 1100;
-    function step(ts) {
-      if (start === null) start = ts;
-      var p = Math.min((ts - start) / dur, 1);
-      node.textContent = Math.round(end * (1 - Math.pow(1 - p, 3)));
-      if (p < 1) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
-  }
-
   // Reveal on scroll
   var items = document.querySelectorAll(".reveal");
   function show(node) {
     node.classList.add("in");
-    node.querySelectorAll("[data-count]").forEach(countUp);
   }
   if ("IntersectionObserver" in window && !reduceMotion) {
     var io = new IntersectionObserver(function (entries) {
